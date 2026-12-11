@@ -30,7 +30,7 @@ export function Contact() {
         <Reveal className="relative overflow-hidden rounded-2xl bg-ink px-6 py-12 text-white sm:px-12 sm:py-16 dark:bg-surface dark:ring-1 dark:ring-line">
           <NeuralBackdrop className="pointer-events-none absolute -top-10 -right-48 w-[560px] opacity-20" />
           <div className="relative max-w-2xl">
-            <h3 className="font-display text-3xl font-semibold text-white sm:text-[2.6rem] sm:leading-tight dark:text-ink">
+            <h3 className="font-display text-4xl text-white sm:text-[3.2rem] sm:leading-[1.05] dark:text-ink">
               {profile.contact.heading}
             </h3>
             <p className="mt-5 text-[16px] leading-relaxed text-white/75 dark:text-body">{profile.contact.text}</p>

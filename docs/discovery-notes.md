@@ -52,16 +52,18 @@ Show verify links, not PDFs (legal name on them) — proposed, not yet confirmed
 
 ## Design & tech decisions
 - Stack: Vite + React + TypeScript + Tailwind + Motion + Lucide; deploy Vercel (kishakya.vercel.app). Node 25 / npm 11 available.
-- Light theme primary + **dark mode toggle** (try it first).
+- **Dark mode is the default** (user, 2026-12-11); light via toggle, choice remembered.
 - Palette: white bg, Deep Blue #142D4E, Jade #0F8B72, Pale Green #E8F1EE, lavender #D8C9EE & blush #F5E6EC sparse.
 - From reference (kavisha.online): keep numbered section headings + numbered nav + outlined Resume btn, skill tiles linking to projects, alternating featured-project rows. Drop: side rails, marquee, voice guide, chatbot mascot. Own motif: subtle neural-net/graph line pattern; refined display font + mono only for labels/tags.
 - Content in centralized data files.
+- Fonts (user-chosen 2026-12-11): Instrument Serif for large headings only, Manrope for body and small card titles, JetBrains Mono for small labels/tags.
 
 ## Build status (2026-12-11)
 - Site built per these notes (user said skip formal Stage 2/3 approval due to time). Certificate dates = dates on certificates (user-confirmed).
 - Tested: build, mobile/desktop, dark/light, links (all 200), CV, case pages, 404.
 - 2026-12-11: screenshots added for AegisMar, GrainWise, AgriLink, FieldVerse (×2). TravelGenie added (low-res, user will replace later). Still none for Leaf Guard. FieldVerse shots are low-res (656px) — ask for larger.
-- Hero has before/after slider: photo vs generated 'vision model feature map' (public/images/kishakya-featuremap-*.webp).
+- About section: original 'exploded view' 3D illustration of a model (src/components/ExplodedModel.tsx) — user asked for a futuristic AI image + exploded effect; used original art instead of their reference stock image (unknown licence).
+- Effects (2026-12-11, chosen from user's suggestion list): hero name word-reveal, typed roles (profile.hero.roles), rotating gradient glow behind photo, drifting orbs; cursor ring (desktop only); magnetic hero CTAs; featured-project 3D tilt + per-project accent (projects.ts `accent`); gradient border on More cards; section-heading line draw. All respect prefers-reduced-motion. Skipped: particle network, mesh gradient.
 - Not yet: deployed to Vercel; git repo.
 
 ## Open items

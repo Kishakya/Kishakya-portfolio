@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="border-t border-line py-10">
       <div className="container-page flex flex-col items-center justify-between gap-5 sm:flex-row">
         <div className="text-center sm:text-left">
-          <p className="font-display text-lg font-semibold text-ink">{profile.name}</p>
+          <p className="font-display text-2xl text-ink">{profile.name}</p>
           <p className="text-xs text-muted">
             {profile.title} · {profile.location}
           </p>

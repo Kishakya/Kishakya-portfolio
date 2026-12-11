@@ -5,6 +5,7 @@ import { ProjectCover } from '../components/ProjectCover'
 import { ProjectLinks } from '../components/ProjectLinks'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
+import { TiltCard } from '../components/TiltCard'
 import { featuredProjects, moreProjects } from '../data/projects'
 import type { Project } from '../data/types'
 
@@ -21,18 +22,26 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
   const to = `/projects/${project.slug}`
   return (
     <Reveal as="article" className="grid items-center gap-6 lg:grid-cols-12 lg:gap-0">
-      <Link
-        to={to}
-        aria-label={`${project.title} case study`}
-        className={`group relative block overflow-hidden rounded-xl border border-line lg:col-span-7 lg:row-start-1 ${
-          flip ? 'lg:col-start-6' : 'lg:col-start-1'
-        }`}
+      <TiltCard
+        accent={project.accent}
+        className={`lg:col-span-7 lg:row-start-1 ${flip ? 'lg:col-start-6' : 'lg:col-start-1'}`}
       >
-        <div className="aspect-[16/10] transition duration-500 group-hover:scale-[1.03]">
-          <ProjectCover project={project} />
-        </div>
-        <div className="absolute inset-0 bg-ink/0 transition group-hover:bg-ink/5" />
-      </Link>
+        <Link
+          to={to}
+          data-cursor="view"
+          aria-label={`${project.title} case study`}
+          className="group relative block overflow-hidden rounded-xl border border-line bg-surface"
+        >
+          <div className="aspect-[16/10] transition duration-700 ease-out group-hover:scale-[1.04]">
+            <ProjectCover project={project} />
+          </div>
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
+            style={{ background: project.accent ?? 'var(--accent)' }}
+          />
+        </Link>
+      </TiltCard>
 
       <div
         className={`relative z-10 lg:col-span-6 lg:row-start-1 ${
@@ -43,7 +52,7 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
           <span>Featured · {String(index + 1).padStart(2, '0')}</span>
           <StatusPill status={project.status} />
         </p>
-        <h3 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">
+        <h3 className="mt-2 font-display text-3xl sm:text-4xl">
           <Link to={to} className="transition hover:text-accent">
             {project.title}
           </Link>
@@ -84,7 +93,7 @@ function MoreCard({ project, index }: { project: Project; index: number }) {
   const repo = project.links.find((l) => l.kind === 'github')
   return (
     <Reveal as="li" delay={(index % 3) * 0.05} className="h-full">
-      <article className="card card-hover flex h-full flex-col p-5">
+      <article className="card card-hover gradient-border flex h-full flex-col p-5">
         <div className="flex items-start justify-between gap-3">
           <p className="font-mono text-[11px] text-accent">{project.type}</p>
           {repo && (
@@ -99,7 +108,7 @@ function MoreCard({ project, index }: { project: Project; index: number }) {
             </a>
           )}
         </div>
-        <h4 className="mt-2 font-display text-lg font-semibold">{project.title}</h4>
+        <h4 className="mt-2 text-lg font-semibold leading-snug">{project.title}</h4>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-body">{project.summary}</p>
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
           {project.tech.map((t) => (
@@ -130,7 +139,7 @@ export function Projects() {
 
         <div className="mt-24 sm:mt-32">
           <Reveal>
-            <h3 className="font-display text-2xl font-semibold">More projects</h3>
+            <h3 className="font-display text-3xl">More projects</h3>
             <p className="mt-2 text-sm text-muted">Internship work, coursework and smaller team contributions.</p>
           </Reveal>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

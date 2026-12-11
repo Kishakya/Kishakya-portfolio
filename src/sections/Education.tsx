@@ -21,7 +21,7 @@ export function Education() {
                 <GraduationCap className="size-6" aria-hidden="true" />
               </span>
               <p className="mt-6 font-mono text-xs text-muted">{uni.period}</p>
-              <h3 className="mt-1 font-display text-2xl font-semibold sm:text-[1.7rem]">{uni.institution}</h3>
+              <h3 className="mt-1 font-display text-3xl sm:text-[2.2rem] leading-tight">{uni.institution}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-body">{uni.degree}</p>
               <p className="mt-1 text-sm text-muted">
                 {uni.location} · {uni.status}
@@ -29,11 +29,11 @@ export function Education() {
               <dl className="mt-7 grid grid-cols-2 gap-3 sm:max-w-md">
                 <div className="rounded-lg bg-accent-soft p-4">
                   <dt className="text-xs text-muted">Cumulative GPA</dt>
-                  <dd className="font-display text-3xl font-semibold text-accent">3.86</dd>
+                  <dd className="font-display text-4xl text-accent">3.86</dd>
                 </div>
                 <div className="rounded-lg bg-lavender/30 p-4">
                   <dt className="text-xs text-muted">Dean's List</dt>
-                  <dd className="font-display text-3xl font-semibold text-ink">3×</dd>
+                  <dd className="font-display text-4xl text-ink">3×</dd>
                 </div>
               </dl>
             </div>
@@ -42,7 +42,7 @@ export function Education() {
           <Reveal delay={0.08} className="card flex flex-col justify-between p-7">
             <div>
               <p className="font-mono text-xs text-muted">{school.period}</p>
-              <h3 className="mt-1 font-display text-xl font-semibold">{school.institution}</h3>
+              <h3 className="mt-1 text-lg font-semibold">{school.institution}</h3>
               <p className="mt-2 text-[15px] text-body">{school.degree}</p>
               <p className="mt-1 text-sm text-muted">{school.location}</p>
             </div>
@@ -61,7 +61,7 @@ export function Education() {
                   </span>
                   <span className="rounded-full bg-blush px-2.5 py-0.5 font-mono text-[11px] text-ink dark:text-ink">{a.badge}</span>
                 </div>
-                <h4 className="mt-4 font-display text-lg font-semibold">{a.title}</h4>
+                <h4 className="mt-4 text-lg font-semibold leading-snug">{a.title}</h4>
                 <p className="mt-0.5 text-xs font-medium text-accent">{a.org}</p>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-body">{a.detail}</p>
                 {'project' in a && a.project && (

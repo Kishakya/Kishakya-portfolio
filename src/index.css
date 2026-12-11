@@ -58,8 +58,8 @@
   --color-lavender: var(--lavender);
   --color-blush: var(--blush);
 
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
 }
 
@@ -75,6 +75,11 @@
   }
   h1, h2, h3, h4 {
     @apply text-ink;
+  }
+  .font-display {
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -0.005em;
   }
   ::selection {
     background: color-mix(in srgb, var(--accent) 22%, transparent);
@@ -148,7 +153,35 @@
 .node-pulse { animation: node-pulse 4.5s ease-in-out infinite; }
 .edge-flow { stroke-dasharray: 3 9; animation: edge-flow 3.5s linear infinite; }
 
+/* Gradient border that fades in on hover (More-projects cards). */
+.gradient-border { position: relative; }
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent), var(--lavender), var(--blush));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.gradient-border:hover::before { opacity: 1; }
+
+/* Hero: drifting pastel orbs + slowly rotating glow behind the portrait. */
+@keyframes drift-a { 50% { transform: translate(-40px, 30px) scale(1.06); } }
+@keyframes drift-b { 50% { transform: translate(30px, -25px) scale(0.94); } }
+@keyframes drift-c { 50% { transform: translate(35px, 20px) scale(1.05); } }
+@keyframes spin { to { transform: rotate(360deg); } } /* Tailwind's translate-* uses the separate `translate` property */
+.orb-a { animation: drift-a 18s ease-in-out infinite; }
+.orb-b { animation: drift-b 14s ease-in-out infinite; }
+.orb-c { animation: drift-c 20s ease-in-out infinite; }
+.spin-slow { animation: spin 16s linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .node-pulse, .edge-flow { animation: none; }
+  .node-pulse, .edge-flow, .orb-a, .orb-b, .orb-c, .spin-slow { animation: none; }
 }

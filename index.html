@@ -12,8 +12,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://kishakya.vercel.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0A1424" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0A1424" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kishakya Gayathri" />
@@ -50,13 +49,12 @@
       }
     </script>
 
-    <!-- Apply the saved / system theme before first paint to avoid a flash. -->
+    <!-- Apply the theme before first paint to avoid a flash. -->
     <script>
       (function () {
         try {
-          var s = localStorage.getItem('theme');
-          var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (dark) document.documentElement.classList.add('dark');
+          // Dark is the default; only a visitor who chose light keeps light.
+          if (localStorage.getItem('theme') !== 'light') document.documentElement.classList.add('dark');
         } catch (e) {}
       })();
     </script>
@@ -64,7 +62,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="preload" as="image" href="/images/kishakya-portrait-960.webp" type="image/webp" />

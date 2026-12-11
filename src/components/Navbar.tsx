@@ -52,10 +52,10 @@ export function Navbar() {
       </a>
       <nav className="container-page flex h-16 items-center justify-between gap-4" aria-label="Main">
         <Link to="/" className="group flex items-center gap-2.5" aria-label={`${profile.name} — home`}>
-          <span className="grid size-9 place-items-center rounded-lg bg-ink font-display text-lg text-bg italic transition group-hover:bg-accent">
+          <span className="grid size-9 place-items-center rounded-lg bg-ink font-display text-xl text-bg italic transition group-hover:bg-accent">
             K
           </span>
-          <span className="hidden font-display text-[17px] font-semibold whitespace-nowrap text-ink sm:block lg:hidden xl:block">{profile.name}</span>
+          <span className="hidden font-display text-[21px] whitespace-nowrap text-ink sm:block lg:hidden xl:block">{profile.name}</span>
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -130,7 +130,7 @@ export function Navbar() {
                   <Link
                     to={href(s.id)}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline gap-3 border-b border-line/70 py-4 font-display text-2xl text-ink"
+                    className="flex items-baseline gap-3 border-b border-line/70 py-4 font-display text-3xl text-ink"
                   >
                     <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}.</span>
                     {s.label}

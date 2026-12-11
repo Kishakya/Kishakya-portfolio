@@ -26,6 +26,7 @@ export const projects: Project[] = [
     links: [{ label: 'GitHub', url: 'https://github.com/NipunaBhanuka18/Project-AegisMar', kind: 'github' }],
     featured: true,
     motif: 'trajectory',
+    accent: '#2563a8',
     images: [
       {
         src: '/images/projects/aegismar-map.webp',
@@ -77,6 +78,7 @@ export const projects: Project[] = [
     links: [{ label: 'GitHub', url: 'https://github.com/AmalkiFernando/GrainWise', kind: 'github' }],
     featured: true,
     motif: 'scatter',
+    accent: '#c79a3b',
     images: [
       {
         src: '/images/projects/grainwise-classifier.webp',
@@ -133,6 +135,7 @@ export const projects: Project[] = [
     ],
     featured: true,
     motif: 'network',
+    accent: '#0f8b72',
     images: [
       {
         src: '/images/projects/agrilink-home.webp',
@@ -195,6 +198,7 @@ export const projects: Project[] = [
     ],
     featured: true,
     motif: 'orbit',
+    accent: '#8a6fd1',
     images: [
       {
         src: '/images/projects/fieldverse-home.webp',
@@ -244,6 +248,7 @@ export const projects: Project[] = [
     links: [{ label: 'GitHub', url: 'https://github.com/Kishakya/AI-Powered-Plant-Disease-Detection', kind: 'github' }],
     featured: true,
     motif: 'leaf',
+    accent: '#4e9a3a',
     caseStudy: {
       overview:
         'Leaf Guard classifies a photo of a leaf into one of six classes: bell-pepper bacterial spot, potato early blight and tomato early blight, plus a healthy class for each crop.',
@@ -285,6 +290,7 @@ export const projects: Project[] = [
     ],
     featured: true,
     motif: 'route',
+    accent: '#0e7c86',
     images: [
       {
         src: '/images/projects/travelgenie-signin.webp',

@@ -14,13 +14,13 @@ export const profile = {
     webp: '/images/kishakya-portrait-960.webp',
     webpSmall: '/images/kishakya-portrait-480.webp',
     jpg: '/images/kishakya-portrait-960.jpg',
-    featureMap: '/images/kishakya-featuremap-960.webp',
-    featureMapSmall: '/images/kishakya-featuremap-480.webp',
     alt: 'Portrait of Kishakya Gayathri',
   },
 
   hero: {
     eyebrow: 'AI Undergraduate · SLIIT',
+    // Cycled by the typing animation in the hero. Keep every line factual.
+    roles: ['AI undergraduate at SLIIT', 'Aspiring AI/ML engineer', 'Machine-learning builder', 'NASA Space Apps 2026 team lead'],
     // The headline is split so the middle part can be highlighted.
     headline: ['Building', 'careful, explainable', 'machine learning — from data to decisions.'],
     intro:

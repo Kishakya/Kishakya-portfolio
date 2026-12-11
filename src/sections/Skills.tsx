@@ -102,7 +102,7 @@ export function Skills() {
 
         <Reveal className="mt-14 grid gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-lavender bg-gradient-to-br from-lavender/30 to-surface p-6">
-            <h3 className="flex items-center gap-2 font-display text-lg font-semibold">
+            <h3 className="flex items-center gap-2 text-lg font-semibold leading-snug">
               <Sparkles className="size-4 text-accent" aria-hidden="true" /> Currently learning
             </h3>
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -114,7 +114,7 @@ export function Skills() {
             </ul>
           </div>
           <div className="rounded-xl border border-line bg-surface p-6">
-            <h3 className="font-display text-lg font-semibold">Interested in exploring</h3>
+            <h3 className="text-lg font-semibold leading-snug">Interested in exploring</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {interests.map((l) => (
                 <li key={l} className="rounded-full border border-dashed border-line px-3 py-1 text-sm text-body">

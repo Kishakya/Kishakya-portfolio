@@ -33,13 +33,13 @@ export function NeuralBackdrop({ className = '' }: { className?: string }) {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={className} aria-hidden="true" focusable="false">
       <g strokeWidth="1">
-        {edges.map((e, i) => (
+        {edges.map(({ flow, ...pos }, i) => (
           <line
             key={i}
-            {...e}
-            stroke={e.flow ? 'var(--accent)' : 'var(--line)'}
-            strokeOpacity={e.flow ? 0.7 : 0.9}
-            className={e.flow ? 'edge-flow' : undefined}
+            {...pos}
+            stroke={flow ? 'var(--accent)' : 'var(--line)'}
+            strokeOpacity={flow ? 0.7 : 0.9}
+            className={flow ? 'edge-flow' : undefined}
           />
         ))}
       </g>

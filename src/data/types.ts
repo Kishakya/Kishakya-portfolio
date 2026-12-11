@@ -46,6 +46,8 @@ export interface Project {
   links: ExternalLink[]
   featured: boolean
   motif: CoverMotif
+  /** Optional project colour used for hover glows (its own visual identity). */
+  accent?: string
   images?: ProjectImage[]
   caseStudy?: CaseStudy
 }

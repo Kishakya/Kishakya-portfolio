@@ -43,8 +43,8 @@ export function ProjectPage() {
             <span>{project.type}</span>
             {project.context && <span className="text-muted">· {project.context}</span>}
           </p>
-          <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">{project.title}</h1>
-          <p className="mt-3 max-w-3xl font-display text-xl text-ink/80 italic">{project.tagline}</p>
+          <h1 className="mt-3 font-display text-5xl sm:text-6xl">{project.title}</h1>
+          <p className="mt-3 max-w-3xl font-display text-3xl text-ink/80 italic">{project.tagline}</p>
 
           <dl className="mt-8 grid gap-4 rounded-xl border border-line bg-tint p-5 text-sm sm:grid-cols-3">
             <div>
@@ -160,7 +160,7 @@ export function ProjectPage() {
           {next && next.slug !== project.slug && (
             <Link to={`/projects/${next.slug}`} className="group text-right">
               <span className="block font-mono text-xs text-muted">Next case study</span>
-              <span className="inline-flex items-center gap-2 font-display text-xl font-semibold text-ink group-hover:text-accent">
+              <span className="inline-flex items-center gap-2 font-display text-3xl text-ink group-hover:text-accent">
                 {next.title} <ArrowRight className="size-4" aria-hidden="true" />
               </span>
             </Link>
