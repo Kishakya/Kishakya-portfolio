@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens. Edit colours here; components only use these names.
+   Palette: White · Deep Blue #142D4E · Jade #0F8B72 · Pale Green #E8F1EE
+            accents: Soft Lavender #D8C9EE · Blush Pink #F5E6EC (sparingly)
+------------------------------------------------------------------- */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --tint: #f3f8f6; /* very light pale-green section wash */
+  --pale: #e8f1ee; /* pale green */
+  --ink: #142d4e; /* deep blue: headings */
+  --body: #3b4c63; /* paragraph text */
+  --muted: #66778c;
+  --line: #dbe4e1;
+  --accent: #0f8b72; /* jade */
+  --accent-strong: #0b6f5b;
+  --accent-soft: #e3f2ee;
+  --lavender: #d8c9ee;
+  --blush: #f5e6ec;
+  --shadow: 20 45 78;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0a1424;
+  --surface: #0f1d33;
+  --tint: #0c182b;
+  --pale: #10283a;
+  --ink: #eaf1f8;
+  --body: #b8c5d6;
+  --muted: #8495ab;
+  --line: #1e3150;
+  --accent: #34b896;
+  --accent-strong: #5ccdb0;
+  --accent-soft: #0f2e30;
+  --lavender: #6f5f99;
+  --blush: #6b4a5a;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-pale: var(--pale);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-lavender: var(--lavender);
+  --color-blush: var(--blush);
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-body antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  h1, h2, h3, h4 {
+    @apply text-ink;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-6xl);
+  padding-inline: 1.25rem;
+  @variant sm {
+    padding-inline: 2rem;
+  }
+}
+@utility card {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  box-shadow: 0 1px 2px rgb(var(--shadow) / 0.04), 0 8px 24px -12px rgb(var(--shadow) / 0.12);
+}
+@utility card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    box-shadow: 0 2px 4px rgb(var(--shadow) / 0.05), 0 18px 40px -18px rgb(var(--shadow) / 0.28);
+  }
+}
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-lg);
+  padding: 0.625rem 1.25rem;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-white hover:bg-accent-strong dark:text-[#06201a];
+}
+@utility btn-outline {
+  @apply btn border border-ink/20 text-ink hover:border-accent hover:text-accent;
+}
+@utility link {
+  @apply font-medium text-accent underline decoration-accent/30 underline-offset-4 transition hover:decoration-accent;
+}
+@utility eyebrow {
+  @apply font-mono text-xs tracking-wider text-accent uppercase;
+}
+@utility tag {
+  @apply inline-flex items-center rounded-md border border-line bg-tint px-2 py-0.5 font-mono text-[11px] text-muted;
+}
+
+/* Hero network motif — gentle pulse, disabled for reduced motion. */
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+@keyframes edge-flow {
+  to { stroke-dashoffset: -24; }
+}
+.node-pulse { animation: node-pulse 4.5s ease-in-out infinite; }
+.edge-flow { stroke-dasharray: 3 9; animation: edge-flow 3.5s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .node-pulse, .edge-flow { animation: none; }
+}
