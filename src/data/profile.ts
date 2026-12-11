@@ -14,6 +14,8 @@ export const profile = {
     webp: '/images/kishakya-portrait-960.webp',
     webpSmall: '/images/kishakya-portrait-480.webp',
     jpg: '/images/kishakya-portrait-960.jpg',
+    featureMap: '/images/kishakya-featuremap-960.webp',
+    featureMapSmall: '/images/kishakya-featuremap-480.webp',
     alt: 'Portrait of Kishakya Gayathri',
   },
 

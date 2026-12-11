@@ -26,6 +26,12 @@ export const projects: Project[] = [
     links: [{ label: 'GitHub', url: 'https://github.com/NipunaBhanuka18/Project-AegisMar', kind: 'github' }],
     featured: true,
     motif: 'trajectory',
+    images: [
+      {
+        src: '/images/projects/aegismar-map.webp',
+        alt: 'AegisMar maritime traffic map showing vessel clusters, designated anchorages and vessel anomalies colour-coded by motion state off Long Beach',
+      },
+    ],
     caseStudy: {
       overview:
         'AegisMar is a reproducible analytics platform for maritime Automatic Identification System (AIS) data, organised as two research tracks: spatiotemporal clustering (Track A, led by my teammate) and vessel-behaviour anomaly detection (Track B, which I lead).',
@@ -71,6 +77,12 @@ export const projects: Project[] = [
     links: [{ label: 'GitHub', url: 'https://github.com/AmalkiFernando/GrainWise', kind: 'github' }],
     featured: true,
     motif: 'scatter',
+    images: [
+      {
+        src: '/images/projects/grainwise-classifier.webp',
+        alt: 'GrainWise classifier UI: grain measurements on the left, predicted variety Cammeo with probability, threshold and feature contributions on the right',
+      },
+    ],
     caseStudy: {
       overview:
         'GrainWise classifies Cammeo and Osmancik rice grains from seven image-derived shape measurements, and asks whether a trained model is actually worth deploying for a mill’s quality-control check.',
@@ -121,6 +133,12 @@ export const projects: Project[] = [
     ],
     featured: true,
     motif: 'network',
+    images: [
+      {
+        src: '/images/projects/agrilink-home.webp',
+        alt: 'AgriLink home page: "From the field to the market, all in one place" with photos of Sri Lankan farmers and harvests',
+      },
+    ],
     caseStudy: {
       overview:
         'AgriLink connects Sri Lankan farmers, agricultural officers and buyers. Farmers keep farm and crop records, report crop problems with photos, receive officer-reviewed advice and sell their harvest. It is available in English, Sinhala and Tamil.',
@@ -177,6 +195,16 @@ export const projects: Project[] = [
     ],
     featured: true,
     motif: 'orbit',
+    images: [
+      {
+        src: '/images/projects/fieldverse-home.webp',
+        alt: 'FieldVerse landing page: "One Farm. Three Futures. Better Decisions." over an aerial view of farmland',
+      },
+      {
+        src: '/images/projects/fieldverse-rotation-lab.webp',
+        alt: 'FieldVerse Rotation Lab comparing the current wetland-rice rotation with two alternative crop rotations, their benefits and risks',
+      },
+    ],
     caseStudy: {
       overview:
         'FieldVerse was built by Team Nova5 for the 2026 NASA Space Apps Challenge (14–15 November 2026) in response to the challenge “Field Shift: Adapting Farms with NASA Data”.',

@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { ArrowRight, Download, Mail, MapPin } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons'
+import { BeforeAfterPortrait } from '../components/BeforeAfterPortrait'
 import { NeuralBackdrop } from '../components/NeuralBackdrop'
 import { profile } from '../data/profile'
 
@@ -87,26 +88,17 @@ export function Hero() {
           <NeuralBackdrop className="absolute top-1/2 left-1/2 -z-10 w-[150%] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-80 dark:opacity-60" />
           <div className="relative">
             <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl border-2 border-accent/50" />
-            <picture>
-              <source type="image/webp" srcSet={`${profile.photo.webpSmall} 480w, ${profile.photo.webp} 960w`} sizes="(min-width: 1024px) 400px, 80vw" />
-              <img
-                src={profile.photo.jpg}
-                alt={profile.photo.alt}
-                width={960}
-                height={1200}
-                fetchPriority="high"
-                className="relative aspect-[4/5] w-full rounded-2xl object-cover shadow-[0_30px_60px_-30px_rgb(20_45_78/0.45)]"
-              />
-            </picture>
+            <BeforeAfterPortrait />
             <div className="absolute -bottom-5 -left-5 flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-xs text-ink shadow-lg sm:-left-8">
               <MapPin className="size-3.5 text-accent" aria-hidden="true" />
               {profile.location}
             </div>
-            <div className="absolute top-6 -right-4 rounded-lg border border-line bg-surface px-3 py-2 font-mono text-[11px] text-ink shadow-lg sm:-right-8">
+            <div className="absolute -right-3 -bottom-5 rounded-lg border border-line bg-surface px-3 py-2 font-mono text-[11px] text-ink shadow-lg sm:-right-6">
               <span className="mr-1.5 inline-block size-1.5 rounded-full bg-accent align-middle" />
               learning: Agentic AI
             </div>
           </div>
+          <p className="mt-10 text-center font-mono text-[11px] text-muted">← drag to compare the photo with a model’s view →</p>
         </motion.div>
       </div>
     </section>

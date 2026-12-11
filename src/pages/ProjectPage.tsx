@@ -66,19 +66,21 @@ export function ProjectPage() {
           </dl>
         </header>
 
-        <div className="mt-10 overflow-hidden rounded-xl border border-line">
-          <div className="aspect-[16/8]">
-            <ProjectCover project={project} />
-          </div>
-        </div>
-        {project.images && project.images.length > 1 && (
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-            {project.images.slice(1).map((img) => (
-              <li key={img.src} className="overflow-hidden rounded-xl border border-line">
-                <img src={img.src} alt={img.alt} loading="lazy" className="w-full" />
+        {project.images?.length ? (
+          // Real screenshots: shown uncropped at natural size (never upscaled, so they stay sharp).
+          <ul className="mt-10 flex flex-col items-center gap-6">
+            {project.images.map((img) => (
+              <li key={img.src} className="w-fit max-w-full overflow-hidden rounded-xl border border-line bg-tint">
+                <img src={img.src} alt={img.alt} loading="lazy" decoding="async" className="block h-auto max-w-full" />
               </li>
             ))}
           </ul>
+        ) : (
+          <div className="mt-10 overflow-hidden rounded-xl border border-line">
+            <div className="aspect-[16/8]">
+              <ProjectCover project={project} />
+            </div>
+          </div>
         )}
 
         <div className="mt-14">
