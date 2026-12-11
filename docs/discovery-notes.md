@@ -60,7 +60,7 @@ Show verify links, not PDFs (legal name on them) — proposed, not yet confirmed
 ## Build status (2026-12-11)
 - Site built per these notes (user said skip formal Stage 2/3 approval due to time). Certificate dates = dates on certificates (user-confirmed).
 - Tested: build, mobile/desktop, dark/light, links (all 200), CV, case pages, 404.
-- 2026-12-11: screenshots added for AegisMar, GrainWise, AgriLink, FieldVerse (×2). Still none for Leaf Guard, TravelGenie. FieldVerse shots are low-res (656px) — ask for larger.
+- 2026-12-11: screenshots added for AegisMar, GrainWise, AgriLink, FieldVerse (×2). TravelGenie added (low-res, user will replace later). Still none for Leaf Guard. FieldVerse shots are low-res (656px) — ask for larger.
 - Hero has before/after slider: photo vs generated 'vision model feature map' (public/images/kishakya-featuremap-*.webp).
 - Not yet: deployed to Vercel; git repo.
 

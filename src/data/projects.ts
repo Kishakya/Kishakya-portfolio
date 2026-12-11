@@ -285,6 +285,16 @@ export const projects: Project[] = [
     ],
     featured: true,
     motif: 'route',
+    images: [
+      {
+        src: '/images/projects/travelgenie-signin.webp',
+        alt: 'TravelGenie sign-in page from the user account module: "Welcome back, Explorer" panel beside the email and password form',
+      },
+      {
+        src: '/images/projects/travelgenie-app-screens.webp',
+        alt: 'TravelGenie app screens: trip budget planner, hotel selection, AI daily budget plan, saved trips and trip map',
+      },
+    ],
     caseStudy: {
       overview:
         'TravelGenie delivers personalised destination recommendations, trip itineraries, hotel suggestions, expense management and budget analysis using content-based filtering and rule-based decision logic. The team built a web platform and a separate mobile app.',
